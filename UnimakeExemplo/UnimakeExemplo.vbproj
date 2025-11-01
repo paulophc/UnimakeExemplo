@@ -1,0 +1,56 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
+    <StartupObject>UnimakeExemplo.My.MyApplication</StartupObject>
+    <UseWindowsForms>true</UseWindowsForms>
+    <MyType>WindowsForms</MyType>
+    <ApplicationIcon>sabra.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);SYSLIB0026</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="MPNSabra_AutorizarNFe.vb" />
+    <Compile Remove="MPNSabra_CancelarNFe.vb" />
+    <Compile Remove="MPNSabra_Certificados.vb" />
+    <Compile Remove="MPNSabra_ConsultarSituacaoNFe.vb" />
+    <Compile Remove="MPNSabra_EnviarEventoCCe.vb" />
+    <Compile Remove="MPNSabra_EnviarXML.vb" />
+    <Compile Remove="MPNSabra_InutilizarNumero.vb" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="sabra.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Unimake.Cryptography" Version="20250912.1810.37" />
+    <PackageReference Include="Unimake.DFe" Version="20251027.1330.48" />
+    <PackageReference Include="Unimake.Extensions" Version="20250912.1810.37" />
+    <PackageReference Include="Unimake.Security.Platform" Version="20230706.1027.33" />
+    <PackageReference Include="Unimake.Utils" Version="20250912.1810.37" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="My Project\Application.Designer.vb">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+</Project>
